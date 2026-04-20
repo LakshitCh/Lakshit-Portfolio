@@ -4,6 +4,9 @@
   <p>
     <strong>A high-performance, cinematic, interactive portfolio built with Next.js 16, Framer Motion, and Supabase.</strong>
   </p>
+  <p>
+    <a href="https://lakshit-portfolio-pi.vercel.app" target="_blank"><strong>View Live Deployment ↗</strong></a>
+  </p>
   <br />
 </div>
 
