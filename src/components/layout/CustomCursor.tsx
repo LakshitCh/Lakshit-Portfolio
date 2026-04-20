@@ -2,16 +2,27 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { usePathname } from "next/navigation";
 
 export default function CustomCursor() {
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const [hovering, setHovering] = useState(false);
   const [visible, setVisible] = useState(false);
 
+  const pathname = usePathname();
+  const isAdmin = pathname.startsWith("/admin");
+
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (window.matchMedia("(pointer: coarse)").matches) return;
+    if (isAdmin) {
+      document.documentElement.classList.remove("custom-cursor-active");
+      setVisible(false);
+      return;
+    }
+
     setVisible(true);
+    document.documentElement.classList.add("custom-cursor-active");
 
     const move = (e: MouseEvent) => setPos({ x: e.clientX, y: e.clientY });
 
@@ -30,8 +41,9 @@ export default function CustomCursor() {
       window.removeEventListener("mousemove", move);
       window.removeEventListener("mouseover", handleOver);
       window.removeEventListener("mouseout", handleOut);
+      document.documentElement.classList.remove("custom-cursor-active");
     };
-  }, []);
+  }, [isAdmin]);
 
   if (!visible) return null;
 
