@@ -1,6 +1,6 @@
 <div align="center">
   <br />
-  <h1>Lakshit Choudhary — Interactive Portfolio</h1>
+  <h1>Portfolio</h1>
   <p>
     <strong>A high-performance, cinematic, interactive portfolio built with Next.js 16, Framer Motion, and Supabase.</strong>
   </p>
